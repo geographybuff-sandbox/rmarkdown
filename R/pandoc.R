@@ -523,13 +523,7 @@ pandoc_math_args <- function(engine, url = NULL) {
     stop2(sprintf("%s does not support setting a URL.", engine))
   }
 
-  # Pandoc 3.11 introduced --math-method=METHOD[:URL] and deprecated the
-  # per-engine flags (--mathjax, --katex, ...) which now emit a warning.
-  p311 <- pandoc_available("3.11")
-  paste0(c(
-    if (p311) "--math-method=" else "--", engine,
-    if (!is.null(url)) c(if (p311) ":" else "=", url)), collapse = ""
-  )
+  paste0(c("--", engine, if (!is.null(url)) c("=", url)), collapse = "")
 }
 
 
